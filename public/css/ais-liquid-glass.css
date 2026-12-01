@@ -1,0 +1,117 @@
+/* Shared workspace layer: Ledger-aligned, no blur, no ambient drift. */
+:root {
+    --ais-motion-fast: 120ms;
+    --ais-motion-normal: 160ms;
+    --ais-motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+html, body { min-height: 100%; }
+body { background: var(--ais-bg) !important; }
+body::before, body::after { display: none !important; content: none !important; animation: none !important; }
+
+/* Workspace hero: ruled editorial opening, accent as a line not a glow. */
+.workspace-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 0 22px;
+    padding: 2px 0 20px;
+    border-bottom: 1px solid var(--ais-border);
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.workspace-hero::before, .workspace-hero::after, .dashboard-hero::before, .dashboard-hero::after { display: none !important; content: none !important; }
+.workspace-hero-copy, .workspace-hero-actions { min-width: 0; }
+.workspace-eyebrow, .workspace-hero .workspace-eyebrow, .dashboard-hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    color: var(--ais-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.workspace-eyebrow::before, .workspace-hero .workspace-eyebrow::before, .dashboard-hero-kicker::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ais-accent);
+}
+.workspace-hero h2, .dashboard-hero .page-title, .dashboard-hero h2 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1.12;
+    letter-spacing: -.03em;
+    font-weight: 660;
+    color: var(--ais-text);
+}
+.workspace-hero h2 span { color: var(--ais-text-secondary); font-weight: 560; }
+.workspace-hero p, .dashboard-hero .page-subtitle, .dashboard-hero p {
+    max-width: 640px;
+    margin: 0;
+    color: var(--ais-text-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+.workspace-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; flex-shrink: 0; }
+.workspace-hero-actions .btn { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.workspace-text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--ais-text-secondary); font-size: 12px; font-weight: 560; text-decoration: none; transition: color .14s ease; }
+.workspace-text-link:hover { color: var(--ais-accent-text); }
+.workspace-text-link i { transition: transform .14s ease; }
+.workspace-text-link:hover i { transform: translateX(2px); }
+
+/* Quiet entrance: opacity and short rise, no bounce. */
+@keyframes aisFadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.reveal, .workspace-enter { animation: aisFadeUp 240ms var(--ais-motion-ease) both; }
+.workspace-enter { animation-delay: 40ms; }
+
+/* Legacy dashboard hero becomes a ruled header if still used. */
+.dashboard-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 0 22px;
+    padding: 2px 0 20px;
+    color: var(--ais-text);
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--ais-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+.dashboard-hero > * { position: relative; z-index: 1; min-width: 0; }
+.dashboard-hero .page-header { width: 100%; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+
+/* Metrics strip: already ruled in design-system, keep links readable. */
+.dashboard-metric-link { display: block; color: inherit; text-decoration: none; border-radius: var(--ais-radius-sm); transition: background-color .14s ease, color .14s ease; }
+.dashboard-metric-link:hover { color: var(--ais-text); background: var(--ais-primary-soft); }
+.dashboard-metric-link:hover .dashboard-metric-value { color: var(--ais-accent-text); }
+
+/* Open filter chips / shortcuts keep structure. */
+.category-filter-list { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 16px; padding: 0 0 10px; border-bottom: 1px solid var(--ais-border); }
+.category-filter-link { display: inline-flex; align-items: center; gap: 8px; padding: 6px 2px; color: var(--ais-text-muted); text-decoration: none; border-bottom: 2px solid transparent; transition: color .14s ease, border-color .14s ease; }
+.category-filter-link:hover, .category-filter-link.active { color: var(--ais-accent-text); border-bottom-color: var(--ais-accent); }
+.category-filter-link strong { font-size: 12px; font-weight: 560; }
+
+.dropdown-menu.show { animation: aisFadeUp 120ms var(--ais-motion-ease) both; }
+.modal-backdrop.show { opacity: .5; }
+.modal.fade .modal-dialog { transition: transform .16s ease, opacity .16s ease; transform: translateY(4px); }
+.modal.show .modal-dialog { transform: translateY(0); }
+
+.empty-state { min-height: 84px; padding: 22px 14px !important; }
+
+@media (max-width: 760px) {
+    .workspace-hero, .dashboard-hero { flex-direction: column; align-items: flex-start; padding: 0 0 16px; gap: 14px; }
+    .workspace-hero-actions { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .workspace-enter, .dropdown-menu.show { animation: none !important; }
+    .modal.fade .modal-dialog { transform: none !important; transition: none !important; }
+}

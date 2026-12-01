@@ -1,0 +1,10 @@
+*
+!products/
+products/*
+!products/jeffer-drink-soursop.png
+!products/jeffer-drink-lemon.png
+!products/jeffer-drink-pomegranate.png
+!products/jus-maryam-gold.png
+!products/dresella.png
+!products/platinum-ladyxara-white-plus.png
+!.gitignore
